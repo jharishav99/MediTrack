@@ -29,7 +29,7 @@ namespace MediTrack.API.Controllers
         public async Task<ActionResult<PatientResponseDto>> GetById(int id)
         {
             var patient = await _patientService.GetByIdAsync(id);
-            if(patient == null)
+            if (patient == null)
             {
                 return NotFound(new { message = $"Patient with id {id} not found." });
             }
@@ -43,19 +43,19 @@ namespace MediTrack.API.Controllers
             return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
         }
 
-        [HttpPost]
-        public async Task<ActionResult<PatientResponseDto>> Update(int id,[FromBody] UpdatePatientDto dto)
+        [HttpPut("{id}")]
+        public async Task<ActionResult<PatientResponseDto>> Update(int id, [FromBody] UpdatePatientDto dto)
         {
             var updated = await _patientService.UpdateAsync(id, dto);
             if (updated == null) return NotFound();
             return Ok(updated);
         }
         [HttpDelete("{id}")]
-        [Authorize(Roles ="Admin")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int id)
         {
             var deleted = await _patientService.DeleteAsync(id);
-            if(!deleted)
+            if (!deleted)
             {
                 return NotFound();
             }
@@ -64,5 +64,5 @@ namespace MediTrack.API.Controllers
 
 
 
-            }
+    }
 }
