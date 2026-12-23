@@ -60,7 +60,7 @@ A full-stack healthcare management application built with **ASP.NET Core 8 Web A
 
 1. **Clone the repository**
    ```bash
-   git clone [https://github.com/jharishav99/MediTrack.git](https://github.com/jharishav99/MediTrack.git)
+   git clone (https://github.com/jharishav99/MediTrack.git)
    cd MediTrack/MediTrack.API
    ```
 
