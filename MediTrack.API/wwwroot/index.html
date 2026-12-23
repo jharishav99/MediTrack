@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#087f8c">
+  <title>MediTrack | Healthcare Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">+</div>
+        <div><strong>MediTrack</strong><span>Care management</span></div>
+      </div>
+
+      <nav class="navigation" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">⌂</span><span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="doctors">
+          <span class="nav-icon">✚</span><span>Doctors</span>
+        </button>
+        <button class="nav-item" data-view="patients">
+          <span class="nav-icon">♙</span><span>Patients</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="session-card">
+          <span class="status-dot"></span>
+          <div><strong id="session-name">Guest session</strong><small id="session-role">Sign in to manage records</small></div>
+        </div>
+        <button class="button ghost full" id="auth-button">Login / Register</button>
+        <button class="button ghost full hidden" id="logout-button">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" aria-label="Toggle navigation">☰</button>
+        <div>
+          <p class="eyebrow">MediTrack workspace</p>
+          <h1 id="page-title">Dashboard</h1>
+        </div>
+        <div class="topbar-actions">
+          <span class="secure-pill">● Secure API</span>
+          <button class="avatar" id="avatar-button" title="Account">G</button>
+        </div>
+      </header>
+
+      <section class="view active" id="dashboard-view">
+        <div class="welcome-card">
+          <div>
+            <p class="eyebrow">Good day</p>
+            <h2>Healthcare operations,<br>at a glance.</h2>
+            <p>Monitor your doctors and patient records from one organized workspace.</p>
+          </div>
+          <div class="medical-illustration" aria-hidden="true">
+            <span>+</span>
+            <i></i><i></i><i></i>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card teal">
+            <div class="stat-icon">✚</div>
+            <div><span>Doctors</span><strong id="doctor-count">—</strong><small>Care providers</small></div>
+          </article>
+          <article class="stat-card blue">
+            <div class="stat-icon">♙</div>
+            <div><span>Patients</span><strong id="patient-count">—</strong><small>Registered records</small></div>
+          </article>
+          <article class="stat-card violet">
+            <div class="stat-icon">◷</div>
+            <div><span>Appointments</span><strong id="appointment-count">—</strong><small>Across all patients</small></div>
+          </article>
+        </div>
+
+        <div class="panel dashboard-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">Quick access</p><h2>Manage records</h2></div>
+          </div>
+          <div class="quick-actions">
+            <button class="quick-action" data-go="doctors"><span>✚</span><strong>Doctor directory</strong><small>Browse and add care providers</small></button>
+            <button class="quick-action" data-go="patients"><span>♙</span><strong>Patient registry</strong><small>View, create and update patients</small></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="doctors-view">
+        <div class="panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">Care team</p><h2>Doctors</h2></div>
+            <button class="button primary" id="add-doctor-button">＋ Add doctor</button>
+          </div>
+          <div class="table-toolbar">
+            <label class="search-box">⌕ <input id="doctor-search" type="search" placeholder="Search doctors..."></label>
+            <span class="result-count" id="doctor-count-label">0 records</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Name</th><th>Specialization</th><th>Actions</th></tr></thead>
+              <tbody id="doctor-table-body"></tbody>
+            </table>
+            <div class="empty-state hidden" id="doctor-empty">No doctors found.</div>
+            <div class="loading-state hidden" id="doctor-loading"><span class="spinner"></span> Loading doctors...</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="patients-view">
+        <div class="panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">Registry</p><h2>Patients</h2></div>
+            <button class="button primary" id="add-patient-button">＋ Add patient</button>
+          </div>
+          <div class="table-toolbar">
+            <label class="search-box">⌕ <input id="patient-search" type="search" placeholder="Search patients..."></label>
+            <span class="result-count" id="patient-count-label">0 records</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Age</th><th>Appointments</th><th>Actions</th></tr></thead>
+              <tbody id="patient-table-body"></tbody>
+            </table>
+            <div class="empty-state hidden" id="patient-empty">No patients found.</div>
+            <div class="loading-state hidden" id="patient-loading"><span class="spinner"></span> Loading patients...</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="modal auth-modal">
+      <button class="modal-close" data-close="auth-modal" aria-label="Close">×</button>
+      <div class="auth-brand"><span>+</span><strong>MediTrack</strong></div>
+      <h2 id="auth-title">Welcome back</h2>
+      <p class="muted" id="auth-subtitle">Sign in to manage healthcare records.</p>
+      <div class="segmented" role="tablist">
+        <button class="active" data-auth-mode="login">Login</button>
+        <button data-auth-mode="register">Register</button>
+      </div>
+      <form id="auth-form">
+        <label>Email<input type="email" name="Email" required autocomplete="email" placeholder="you@example.com"></label>
+        <label>Password<input type="password" name="Password" required minlength="1" autocomplete="current-password" placeholder="••••••••"></label>
+        <label id="role-field" class="hidden">Role
+          <select name="Role"><option value="User">User</option><option value="Admin">Admin</option></select>
+        </label>
+        <button class="button primary full" type="submit" id="auth-submit">Login</button>
+      </form>
+      <p class="form-note">Your session token is stored securely in this browser.</p>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="doctor-modal" role="dialog" aria-modal="true" aria-labelledby="doctor-modal-title">
+    <div class="modal">
+      <button class="modal-close" data-close="doctor-modal" aria-label="Close">×</button>
+      <p class="eyebrow">Care team</p>
+      <h2 id="doctor-modal-title">Add doctor</h2>
+      <form id="doctor-form">
+        <label>Name<input name="Name" required maxlength="100" placeholder="Dr. Name"></label>
+        <label>Specialization<input name="Specialization" required maxlength="50" placeholder="Cardiology"></label>
+        <div class="form-actions"><button type="button" class="button ghost" data-close="doctor-modal">Cancel</button><button class="button primary" type="submit">Save doctor</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="patient-modal" role="dialog" aria-modal="true" aria-labelledby="patient-modal-title">
+    <div class="modal">
+      <button class="modal-close" data-close="patient-modal" aria-label="Close">×</button>
+      <p class="eyebrow">Patient registry</p>
+      <h2 id="patient-modal-title">Add patient</h2>
+      <form id="patient-form">
+        <input type="hidden" name="Id">
+        <label>Name<input name="Name" required maxlength="100" placeholder="Patient name"></label>
+        <label>Phone<input name="Phone" required maxlength="15" placeholder="+1 555 0100"></label>
+        <label>Age<input name="Age" required type="number" min="0" max="150" placeholder="0"></label>
+        <div class="form-actions"><button type="button" class="button ghost" data-close="patient-modal">Cancel</button><button class="button primary" type="submit">Save patient</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
